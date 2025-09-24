@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <link rel="stylesheet" href="style.css">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hồ sơ cá nhân</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #ffffffef;
+            min-height: 100vh;
+            /* Ensure body takes full viewport height */
+            display: flex;
+            /* Use flexbox for centering */
+            justify-content: center;
+            /* Center horizontally */
+            align-items: center;
+            /* Center vertically */
+        }
+        
+        .background-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            object-fit: cover;
+            z-index: -1;
+        }
+        
+        .profile-container {
+            position: relative;
+            background-color: rgba(0, 0, 0, 0.502);
+            padding: 20px;
+            max-width: 800px;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+            width: 90%;
+            /* Responsive width */
+        }
+        
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: block;
+            margin: 0 auto;
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .profile-img:hover {
+            transform: scale(1.1);
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #ffffff;
+            animation: flash-green 2s infinite;
+            /* Slower animation for accessibility */
+        }
+        
+        @keyframes flash-green {
+            0% {
+                color: #00aaff;
+                text-shadow: 2px 2px 5px rgba(0, 103, 237, 0.5);
+            }
+            50% {
+                color: #0066ff;
+                text-shadow: 2px 2px 5px rgb(0, 195, 255);
+            }
+            100% {
+                color: #0029f9;
+                text-shadow: 2px 2px 5px rgb(131, 0, 254);
+            }
+        }
+        
+        .info {
+            margin: 15px 0;
+            color: white;
+        }
+        
+        .social-links-container {
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .social-links a {
+            text-decoration: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+        .contact-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            animation: flash-contact 2s infinite;
+            /* Slower animation for accessibility */
+        }
+        
+        @keyframes flash-contact {
+            0% {
+                color: #005eff;
+            }
+            50% {
+                color: #000dff;
+            }
+            100% {
+                color: #8800ff;
+            }
+        }
+        
+        #toggleMusic {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <video class="background-video" autoplay loop muted playsinline>
+        <source src="bgXsound.mp4" type="video/mp4">
+        <source src="cry.webm" type="video/webm">
+    </video>
+    <div class="profile-container">
+        <img src="avt.jpg" alt="Ảnh đại diện của Lê Thiên Bảo" class="profile-img">
+        <h1>Lê Thiên Bảo</h1>
+        <div class="info">
+            <p><strong>Giới thiệu:</strong> Hello Mọi Người :D</p>
+            <p><strong>Ngày sinh:</strong> 18/4/2010</p>
+            <p><strong>Email:</strong> lethienbao1842010@gmail.com</p>
+            <p><strong>Nghề nghiệp:</strong> Lập Trình Viên</p>
+            <p><strong>Sở thích:</strong> Coder, Game, Thú Cưng, Cầu Lông</p>
+        </div>
+        <div class="social-links-container">
+            <p class="contact-title">In4 dưới này nè:</p>
+            <div class="social-links">
+                <button class="facebook" onclick="window.open('https://www.facebook.com/le.bao.613162', '_blank')">Facebook</button>
+                <button class="tiktok" onclick="window.open('https://www.tiktok.com/@tsugikuni184', '_blank')">TikTok</button>
+                <button class="web" onclick="window.open('https://chat.zalo.me/?utm_source=mainsitetopnav', '_blank')">Web</button>
+            </div>
+            
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="[Blue Archive].mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="toggleMusic">🔊</button>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", () => {
+            const music = document.getElementById("[Blue Archive].mp3");
+
+            // Phát nhạc sau tương tác đầu tiên
+            const startMusic = () => {
+                music.play();
+                document.removeEventListener("click", startMusic);
+            };
+
+            document.addEventListener("click", startMusic);
+        });
+
+        const toggleBtn = document.getElementById("toggleMusic");
+        const bgMusic = document.getElementById("bgMusic");
+
+        toggleBtn.addEventListener("click", () => {
+            if (bgMusic.paused) {
+                bgMusic.play();
+                toggleBtn.textContent = "🔊";
+            } else {
+                bgMusic.pause();
+                toggleBtn.textContent = "🔇";
+            }
+        });
+    </script>
+    
+</body>
+
+</html>
